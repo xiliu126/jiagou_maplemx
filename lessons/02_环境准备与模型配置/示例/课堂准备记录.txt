@@ -1,0 +1,1 @@
+IDE 已能保存文件；终端显示 Python 3.11；Coding Agent 已登录；Skills 能看到但还没试过；本地服务已安装，模型尚未下载。

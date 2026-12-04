@@ -1,0 +1,6 @@
+plugins:
+  ModelRequester:
+    OpenAICompatible:
+      base_url: ${ENV.CLOUD_BASE_URL}
+      api_key: ${ENV.CLOUD_API_KEY}
+      model: ${ENV.CLOUD_MODEL}
