@@ -1,0 +1,116 @@
+[
+  {
+    "name": "正常嵌套对象",
+    "text": "{\"items\":[{\"sku\":\"N001\",\"quantity\":3}],\"note\":\"\",\"unresolved\":[]}",
+    "category": "正常对照",
+    "source": "手写输出形态样例"
+  },
+  {
+    "name": "前后带说明",
+    "text": "整理结果如下：\n{\"items\":[],\"note\":\"\",\"unresolved\":[]}\n请确认。",
+    "category": "原始响应解析失败",
+    "source": "手写输出形态样例"
+  },
+  {
+    "name": "代码围栏",
+    "text": "```json\n{\"items\":[],\"note\":\"\",\"unresolved\":[]}\n```",
+    "category": "原始响应解析失败",
+    "source": "手写输出形态样例"
+  },
+  {
+    "name": "字符串含大括号和转义引号",
+    "text": "{\"items\": [], \"note\": \"请放在{A区}，保留 {}、单独的 } 和 {，收件人说\\\"谢谢\\\"\", \"unresolved\": []}",
+    "category": "正常对照",
+    "source": "手写输出形态样例"
+  },
+  {
+    "name": "两个候选对象",
+    "text": "草稿一：{\"items\":[],\"note\":\"A\",\"unresolved\":[]}\n草稿二：{\"items\":[],\"note\":\"B\",\"unresolved\":[]}",
+    "category": "原始响应解析失败",
+    "source": "手写输出形态样例"
+  },
+  {
+    "name": "单引号和尾逗号",
+    "text": "{'items': [], 'note': '', 'unresolved': [],}",
+    "category": "原始响应解析失败",
+    "source": "手写输出形态样例"
+  },
+  {
+    "name": "输出被截断",
+    "text": "{\"items\":[{\"sku\":\"N001\",\"quantity\":",
+    "category": "原始响应解析失败",
+    "source": "手写输出形态样例"
+  },
+  {
+    "name": "合法JSON但缺字段",
+    "text": "{\"items\":[{\"sku\":\"N001\",\"quantity\":3},{\"sku\":\"P001\",\"quantity\":2}],\n \"note\":\"送到前台\"}",
+    "category": "校验失败对照",
+    "source": "手写输出形态样例"
+  },
+  {
+    "name": "合法JSON但数量类型错误",
+    "text": "{\"items\":[{\"sku\":\"N001\",\"quantity\":\"3\"}],\"note\":\"\",\"unresolved\":[]}",
+    "category": "校验失败对照",
+    "source": "手写输出形态样例"
+  },
+  {
+    "name": "结构合法但商品编号不存在",
+    "text": "{\"items\":[{\"sku\":\"X999\",\"quantity\":1}],\"note\":\"\",\"unresolved\":[]}",
+    "category": "校验失败对照",
+    "source": "手写输出形态样例"
+  },
+  {
+    "name": "两个 json 代码块",
+    "text": "格式示例：```json {\"note\":\"示例\"} ```\n本次结果：```json\n{\"items\":[{\"sku\":\"N001\",\"quantity\":3},{\"sku\":\"P001\",\"quantity\":2}],\n \"note\":\"送到前台\",\"unresolved\":[]}\n```",
+    "category": "原始响应解析失败",
+    "source": "手写输出形态样例"
+  },
+  {
+    "name": "字符串中包含结束围栏",
+    "text": "```json\n{\"items\":[{\"sku\":\"N001\",\"quantity\":3},{\"sku\":\"P001\",\"quantity\":2}],\n \"note\":\"请保留 ``` 符号\",\"unresolved\":[]}\n```",
+    "category": "原始响应解析失败",
+    "source": "手写输出形态样例"
+  },
+  {
+    "name": "json围栏内的字符串含大括号",
+    "text": "```json\n{\"items\": [], \"note\": \"请放在{A区}，保留 {}、单独的 } 和 {，收件人说\\\"谢谢\\\"\", \"unresolved\": []}\n```",
+    "category": "原始响应解析失败",
+    "source": "手写输出形态样例"
+  },
+  {
+    "name": "说明文字和字符串都含大括号",
+    "text": "说明：{A区}是位置标记。订单草稿：\n{\"items\":[{\"sku\":\"N001\",\"quantity\":3},{\"sku\":\"P001\",\"quantity\":2}],\n \"note\":\"送到前台，标记 {A区}\",\"unresolved\":[]}",
+    "category": "原始响应解析失败",
+    "source": "手写输出形态样例"
+  },
+  {
+    "name": "真实响应：带代码围栏",
+    "text": "```json\n{\n  \"items\": [\n    {\n      \"sku\": \"N001\",\n      \"quantity\": 3\n    },\n    {\n      \"sku\": \"P001\",\n      \"quantity\": 2\n    }\n  ],\n  \"note\": \"送到前台，标记 {A区}\",\n  \"unresolved\": []\n}\n```",
+    "category": "原始响应解析失败",
+    "source": "真实模型记录"
+  },
+  {
+    "name": "真实响应：达到长度上限",
+    "text": "{\n  \"items\": [\n    {\n      \"sku\": \"N001\",\n      \"quantity\": 3\n    },\n    {\n      \"sku\": \"",
+    "category": "原始响应解析失败",
+    "source": "真实模型记录，输出上限40 token"
+  },
+  {
+    "name": "全角字段引号",
+    "text": "{“note”:“送到前台”}",
+    "category": "原始响应解析失败",
+    "source": "根据课程白板整理的手写机制例"
+  },
+  {
+    "name": "全角字段引号与原文引号混用",
+    "text": "{\"items\":[{\"sku\":\"N001\",\"quantity\":3},{\"sku\":\"P001\",\"quantity\":2}],\n “note”: \"客户说“放前台”\",\n \"unresolved\":[]}",
+    "category": "原始响应解析失败",
+    "source": "根据课程白板整理的手写机制例"
+  },
+  {
+    "name": "注释与网址同时出现",
+    "text": "{\"items\":[{\"sku\":\"N001\",\"quantity\":3},{\"sku\":\"P001\",\"quantity\":2}],\n \"note\":\"详情见 https://shop.test/a\", // 客户备注\n \"unresolved\":[]}",
+    "category": "原始响应解析失败",
+    "source": "根据课程白板整理的手写机制例"
+  }
+]
